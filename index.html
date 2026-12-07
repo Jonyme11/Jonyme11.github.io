@@ -257,6 +257,28 @@
     padding:8px 20px;border-radius:8px;opacity:0;transition:opacity .2s;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
   .wipe-caption span{font-family:var(--mono);font-size:.7em;color:var(--dark);margin-right:10px}
 
+
+  .board-cap{font-size:12px;color:#6f7c75;margin-top:6px}
+  .minihead{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;font-weight:700}
+  .hl-line{margin-top:12px}
+  .move .no b{font-size:16px}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .proj.feature{grid-column:1/-1;border-color:rgba(129,182,76,.5);background:linear-gradient(160deg,rgba(129,182,76,.12),var(--panel) 50%)}
+  .proj{display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
+  .proj:hover{transform:translateY(-4px);border-color:#4a5e54}
+  .proj-top{display:flex;gap:14px;align-items:center}
+  .pico{font-size:40px;width:58px;height:58px;display:grid;place-items:center;background:var(--dark);color:#fff;border-radius:10px;text-shadow:0 2px 0 rgba(0,0,0,.25);flex-shrink:0}
+  .proj h3{font-size:20px;line-height:1.2}
+  .proj .role{font-size:13.5px;color:var(--muted)}
+  .proj .role b{color:var(--gold);font-weight:600}
+  .proj p{color:#cfd6cf;font-size:15px}
+  .proj.feature p{font-size:16px}
+  .proj .chip{margin:0 6px 6px 0}
+  .proj-link{margin-top:auto;font-weight:600;font-size:14px;color:var(--best);text-decoration:none}
+  .proj-link:hover{text-decoration:underline}
+  .tally button span{display:flex;flex-direction:column;line-height:1.25}
+  .tally button small{font-size:11.5px;color:var(--muted);font-weight:400}
+  @media (max-width:960px){.projects{grid-template-columns:1fr}.proj.feature{grid-column:auto}}
   @media (max-width:960px){
     #home,.profile,.review,.endgame{grid-template-columns:1fr}
     #home{padding-top:110px}
@@ -293,48 +315,49 @@
 <div class="eval-label" id="evalLabel" aria-hidden="true"><small>EVAL</small><span>+0.3</span></div>
 
 <nav class="pieces" aria-label="Sections">
-  <a href="#home" data-cap="The Opening" data-glyph="♙"><span class="glyph">♙</span><span class="lbl">Start</span></a>
-  <a href="#profile" data-cap="Player Profile" data-glyph="♘"><span class="glyph">♘</span><span class="lbl">About</span></a>
-  <a href="#game" data-cap="The Middlegame" data-glyph="♗"><span class="glyph">♗</span><span class="lbl">Moves</span></a>
-  <a href="#review" data-cap="Game Review" data-glyph="♖"><span class="glyph">♖</span><span class="lbl">Skills</span></a>
-  <a href="#trophies" data-cap="Tournament Results" data-glyph="♕"><span class="glyph">♕</span><span class="lbl">Honors</span></a>
-  <a href="#contact" data-cap="The Endgame" data-glyph="♔"><span class="glyph">♔</span><span class="lbl">Contact</span></a>
+  <a href="#profile" data-cap="About me" data-move="1. e4" data-glyph="♟"><span class="glyph">♙</span><span class="lbl">About</span></a>
+  <a href="#game" data-cap="Experience" data-move="2. Nf3" data-glyph="♞"><span class="glyph">♘</span><span class="lbl">Experience</span></a>
+  <a href="#projects" data-cap="Projects" data-move="3. Bc4" data-glyph="♝"><span class="glyph">♗</span><span class="lbl">Projects</span></a>
+  <a href="#review" data-cap="Skills" data-move="4. O-O" data-glyph="♜"><span class="glyph">♖</span><span class="lbl">Skills</span></a>
+  <a href="#trophies" data-cap="Awards" data-move="5. Qh5" data-glyph="♛"><span class="glyph">♕</span><span class="lbl">Awards</span></a>
+  <a href="#contact" data-cap="Contact" data-move="6. Qxf7#" data-glyph="♚"><span class="glyph">♔</span><span class="lbl">Contact</span></a>
 </nav>
 
 <main>
 <!-- ================= HERO ================= -->
 <section id="home">
   <div class="hero-text">
-    <div class="kicker">White to move · Tashkent, UZ</div>
+    <div class="kicker">Computer Science student · Tashkent, Uzbekistan</div>
     <h1>Jahongirmirzo<span class="last">Kodirov</span></h1>
-    <p class="tagline">Computer Science student at <b>Westminster International University in Tashkent</b> on a full state scholarship. I work on data, business analysis and talking with clients, and I think about my career the way I play chess: <b>one move at a time, a few moves ahead</b>.</p>
+    <p class="tagline">I study Computer Science at <b>Westminster International University in Tashkent</b> on a full state scholarship. I work on data, business analysis and talking with clients, and I build software in my spare time. I'm also a keen chess player, which is why this site looks like a board. I try to work the same way I play: <b>a few moves ahead</b>.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="#game" data-nav><span class="glyph">♘</span> See my moves</a>
-      <a class="btn" href="#contact" data-nav><span class="glyph">♔</span> Challenge me</a>
+      <a class="btn primary" href="#game" data-nav><span class="glyph">♞</span> View my experience</a>
+      <a class="btn" href="#contact" data-nav><span class="glyph">♚</span> Contact me</a>
     </div>
     <div class="hero-stats">
-      <div><b>1500</b><span>Chess ELO</span></div>
       <div><b>$10,279</b><span>Gross profit in 4 months</span></div>
       <div><b>1st</b><span>National Geography Olympiad</span></div>
+      <div><b>1500</b><span>Chess rating (ELO)</span></div>
     </div>
   </div>
 
   <div class="board-wrap">
-    <div class="player"><div class="av" style="background:#3a3a3a">?</div><span class="name">Your Next Opportunity</span><span class="rt">(????)</span><span class="clock" id="clockB">10:00</span></div>
+    <div class="player"><div class="av" style="background:#3a3a3a">♚</div><span class="name">Black</span><span class="clock" id="clockB">10:00</span></div>
     <div class="board" id="board">
       <div class="squares" id="squares"></div>
     </div>
-    <div class="player"><div class="av" style="background:var(--best);color:#fff">JK</div><span class="name">J. Kodirov</span><span class="rt">(1500)</span><span class="clock on" id="clockW">10:00</span></div>
+    <div class="player"><div class="av" style="background:var(--best);color:#fff">JK</div><span class="name">Jahongirmirzo</span><span class="rt">(1500)</span><span class="clock on" id="clockW">10:00</span></div>
     <div class="movelist" id="movelist"></div>
+    <p class="board-cap">Decoration: the board plays out the Italian Game, a classic chess opening.</p>
   </div>
-  <a class="scroll-hint" href="#profile" data-nav style="text-decoration:none"><span class="glyph">♞</span>SCROLL TO PLAY</a>
+  <a class="scroll-hint" href="#profile" data-nav style="text-decoration:none"><span class="glyph">♞</span>SCROLL</a>
 </section>
 
-<!-- ================= PROFILE ================= -->
+<!-- ================= ABOUT ================= -->
 <section id="profile">
   <div class="sec-head rv">
-    <span class="glyph bigpiece">♞</span>
-    <div><div class="kicker">Move 1 · The Opening</div><h2>Player <em>profile</em></h2></div>
+    <span class="glyph bigpiece">♟</span>
+    <div><div class="kicker">♙ The opening</div><h2>About <em>me</em></h2></div>
   </div>
   <div class="profile">
     <aside class="card pcard rv">
@@ -342,33 +365,33 @@
         <div class="ava"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>JK</b></div>
         <div>
           <h3>Jahongirmirzo Kodirov</h3>
-          <div class="flag"><span class="badge">CS</span>Tashkent, Uzbekistan</div>
+          <div class="flag">Tashkent, Uzbekistan</div>
         </div>
       </div>
       <div class="ratings">
-        <div><span class="glyph">♚</span><b>1500</b><span>Chess ELO</span></div>
         <div><span class="glyph">♛</span><b>4.87</b><span>School GPA</span></div>
         <div><span class="glyph">♜</span><b>100%</b><span>Tuition scholarship</span></div>
         <div><span class="glyph">♝</span><b>40+</b><span>Students taught</span></div>
+        <div><span class="glyph">♚</span><b>1500</b><span>Chess rating</span></div>
       </div>
       <div class="langs">
-        <h4>Languages · ranked by piece</h4>
-        <div class="lang"><span class="glyph">♔</span><div>Uzbek<small>Native: the king of the board</small></div></div>
-        <div class="lang"><span class="glyph">♕</span><div>English<small>Proficient: covers every direction</small></div></div>
-        <div class="lang"><span class="glyph">♘</span><div>Russian<small>Conversational: jumps in when needed</small></div></div>
+        <h4>Languages</h4>
+        <div class="lang"><span class="glyph">♔</span><div>Uzbek<small>Native</small></div></div>
+        <div class="lang"><span class="glyph">♕</span><div>English<small>Proficient</small></div></div>
+        <div class="lang"><span class="glyph">♘</span><div>Russian<small>Conversational</small></div></div>
       </div>
     </aside>
 
     <div class="about rv">
-      <p>I'm a first-year <b>Computer Science</b> student at Westminster International University in Tashkent (WIUT). I got in on a <b>state scholarship that covers full tuition</b>. Most of what I do sits between <b>data, business and people</b>.</p>
-      <p>I've closed sales with travel clients in the US and Canada, built a churn-prediction model in BCG's data science simulation, coordinated freight between drivers and brokers, and taught SAT Math to more than 40 students. Each one taught me something different about reading a position and committing to a plan.</p>
+      <p>I'm a first-year <b>Computer Science</b> student at Westminster International University in Tashkent (WIUT), on a <b>state scholarship that covers full tuition</b>. Most of what I do sits between <b>data, business and people</b>.</p>
+      <p>I've sold travel to clients in the US and Canada, built a churn-prediction model in BCG's data science job simulation, coordinated freight between drivers and brokers, and taught SAT Math to more than 40 students. Outside work I build software: a chess game-review app, and a hackathon project where I led the team.</p>
       <div class="quote">"Every move must have a purpose."</div>
-      <h4 style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;font-weight:700">Opening preparation · Education</h4>
+      <h4 class="minihead">Education</h4>
       <div class="edu">
         <div class="row"><span class="glyph">♜</span><div>
           <h5>Westminster International University in Tashkent</h5>
           <div class="when">Sep 2025 – Jun 2029</div>
-          <p>State-scholarship recipient (full tuition financial aid)</p>
+          <p>BSc Computer Science · State-scholarship recipient (full tuition financial aid)</p>
           <span class="chip">Computer Science</span><span class="chip">Fundamentals of Statistics</span><span class="chip">Introduction to IT</span><span class="chip">Visual Programming</span><span class="chip">Essential Web</span>
         </div></div>
         <div class="row"><span class="glyph">♖</span><div>
@@ -381,45 +404,46 @@
   </div>
 </section>
 
-<!-- ================= GAME / EXPERIENCE ================= -->
+<!-- ================= EXPERIENCE ================= -->
 <section id="game">
   <div class="sec-head rv">
-    <span class="glyph bigpiece">♝</span>
-    <div><div class="kicker">Move 2 · The Middlegame</div><h2>The game <em>record</em></h2>
-    <p class="sec-sub">My experience written as a game score. Each position is annotated the way a coach would review it.</p></div>
+    <span class="glyph bigpiece">♞</span>
+    <div><div class="kicker">♘ The middlegame</div><h2><em>Experience</em></h2>
+    <p class="sec-sub">My work so far, oldest first.</p></div>
   </div>
 
   <div class="pgn">
     <article class="move rv">
-      <div class="no"><b>1. e4</b><small>DEC–MAY '25</small></div>
+      <div class="no"><b>2025</b><small>1. e4</small></div>
       <div class="card">
-        <div class="head"><h3>Master SAT</h3><span class="role">Support Teacher</span><span class="tag t-great"><i>!</i>Great move</span><span class="date">December – May 2025</span></div>
+        <div class="head"><h3>Master SAT</h3><span class="role">Support Teacher</span><span class="date">December – May 2025</span></div>
+        <div class="hl-line"><span class="tag t-great"><i>!</i>40+ students taught</span></div>
         <ul>
           <li>Taught SAT Math to <b>40+ students</b>, covering core concepts, strategies and timed practice.</li>
           <li>Prepared and solved problems from College Board materials and other sources to build mastery of each topic.</li>
           <li>Reviewed student performance, found weak areas, and gave targeted explanations and practice to improve results.</li>
         </ul>
-        <p class="comment"><b>Coach's note:</b> The classic first move. It takes the centre and opens lines for everything that follows.</p>
       </div>
     </article>
 
     <article class="move rv">
-      <div class="no"><b>2. Nf3</b><small>JAN 2026</small></div>
+      <div class="no"><b>Jan 2026</b><small>2. Nf3</small></div>
       <div class="card">
-        <div class="head"><h3>BCG Data Science Job Simulation</h3><span class="role">Forage</span><span class="tag t-best"><i>★</i>Best move</span><span class="date">January 2026</span></div>
+        <div class="head"><h3>BCG Data Science Job Simulation</h3><span class="role">Forage</span><span class="date">January 2026</span></div>
+        <div class="hl-line"><span class="tag t-best"><i>★</i>Random forest churn model · 50% recall</span></div>
         <ul>
           <li>Completed a customer churn analysis for PowerCo: identified the key client data and outlined a strategic investigation approach.</li>
           <li>Analysed the data in <b>Python</b> with <b>Pandas</b> and <b>NumPy</b>, and used visualisations to interpret trends.</li>
           <li>Engineered and tuned a <b>random forest</b> model that reached a <b>50% recall rate</b> in predicting customer churn.</li>
         </ul>
-        <p class="comment"><b>Coach's note:</b> Developing pieces toward the centre. This built the analytical toolkit for the moves that came after.</p>
       </div>
     </article>
 
     <article class="move brilliant rv">
-      <div class="no"><b>3. Bc4!!</b><small>MAY–SEP '26</small></div>
+      <div class="no"><b>2026</b><small>3. Bc4!!</small></div>
       <div class="card">
-        <div class="head"><h3>Trevolution Group <span style="color:var(--muted);font-weight:500">(Dyninno Group)</span></h3><span class="role">Individual Travel Agent</span><span class="tag t-brilliant"><i>!!</i>Brilliant move</span><span class="date">May – September 2026</span></div>
+        <div class="head"><h3>Trevolution Group <span style="color:var(--muted);font-weight:500">(Dyninno Group)</span></h3><span class="role">Individual Travel Agent</span><span class="date">May – September 2026</span></div>
+        <div class="hl-line"><span class="tag t-brilliant"><i>!!</i>Top result: $10,279 gross profit</span></div>
         <ul>
           <li>Handled inbound general-line calls and follow-up messages for <b>US and Canadian customers</b>, helping clients through their travel inquiries.</li>
           <li>Generated <b>$10,279 in gross profit</b> over four months. Monthly profit grew from $1,374 in June to $4,865 in August (<b>+254%</b>) after a training month in May.</li>
@@ -434,99 +458,124 @@
             <div data-h="100"><span>Aug</span></div>
           </div>
         </div>
-        <p class="comment"><b>Engine says:</b> The most active square on the board. Sales growth more than tripled in two months.</p>
       </div>
     </article>
 
     <article class="move live rv">
-      <div class="no"><b>4. O-O</b><small>NOW</small></div>
+      <div class="no"><b>Now</b><small>4. O-O</small></div>
       <div class="card">
-        <div class="head"><h3>ANN Logistics</h3><span class="role">Logistics Update Operator</span><span class="tag t-excellent"><i>👍︎</i>Excellent · in progress</span><span class="date">November 2026 – Present</span></div>
+        <div class="head"><h3>ANN Logistics</h3><span class="role">Logistics Update Operator</span><span class="date">November 2026 – Present</span></div>
+        <div class="hl-line"><span class="tag t-excellent"><i>●</i>Current role</span></div>
         <ul>
           <li>Monitor shipment progress and communicate with drivers and brokers to get and share delivery updates.</li>
           <li>Give regular updates on estimated arrival times (ETAs), driver rest periods and shipment status.</li>
           <li>Relay messages and confirmations between drivers and brokers, including Good-to-Go (GTG) updates.</li>
           <li>Keep shipment information clear and accurate so daily operations run on time.</li>
         </ul>
-        <p class="comment"><b>Coach's note:</b> Castling: the king is safe and the rooks are connected. This position is still being played.</p>
       </div>
     </article>
   </div>
 </section>
 
-<!-- ================= SKILLS / REVIEW ================= -->
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="sec-head rv">
+    <span class="glyph bigpiece">♝</span>
+    <div><div class="kicker">♗ My opening repertoire</div><h2><em>Projects</em></h2>
+    <p class="sec-sub">Things I've built. All of them are on GitHub.</p></div>
+  </div>
+  <div class="projects">
+    <article class="card proj feature rv">
+      <div class="proj-top"><span class="glyph pico">♞</span><div><h3>Review Lens</h3><div class="role">Chess game review app · Personal project</div></div></div>
+      <p>A free chess game-review web app that you can install on your phone. Import a game (paste a PGN, upload a file, or fetch your games from Chess.com) and get an evaluation graph, per-move classifications from Brilliant to Blunder, accuracy scores and the key moments. The <b>Stockfish engine runs on your device</b>, so it works offline and nothing is uploaded.</p>
+      <div class="chips"><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Stockfish WASM</span><span class="chip">Web Workers</span><span class="chip">PWA</span></div>
+      <a class="proj-link" href="https://github.com/Jonyme11/My_chess_analyzer_forfree" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card proj rv">
+      <div class="proj-top"><span class="glyph pico">♛</span><div><h3>SQB AI Response System</h3><div class="role">SQB Hackathon 2026 · <b>Team Lead &amp; Backend</b></div></div></div>
+      <p>A platform that helps a bank answer official requests from government bodies. Staff upload a request (PDF, DOCX or XLSX). The AI rates its risk level and drafts a formal reply, and a staff member approves it before anything is sent. Every step goes into an audit log.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">RAG / LLM</span><span class="chip">Supabase</span><span class="chip">React</span></div>
+      <a class="proj-link" href="https://github.com/Jonyme11/murojaat-boshqaruv-ai" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+    <article class="card proj rv">
+      <div class="proj-top"><span class="glyph pico">♜</span><div><h3>EduWatt</h3><div class="role">School energy dashboard</div></div></div>
+      <p>A dashboard that tracks school energy use: solar generation, grid usage, CO₂ impact and waste alerts. It's designed to show whether Uzbekistan's solar investment in public schools is paying off. Available in English and Uzbek.</p>
+      <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Supabase</span></div>
+      <a class="proj-link" href="https://github.com/Jonyme11/eduwatt" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
 <section id="review">
   <div class="sec-head rv">
     <span class="glyph bigpiece">♜</span>
-    <div><div class="kicker">Move 3 · Post-game analysis</div><h2>Game <em>review</em></h2>
-    <p class="sec-sub">The engine's classification of my skills. Click a category to filter.</p></div>
+    <div><div class="kicker">♖ Rated like chess moves</div><h2><em>Skills</em></h2>
+    <p class="sec-sub">Chess engines rate moves from <b style="color:var(--brilliant)">!! Brilliant</b> down to <b style="color:var(--book)">Book</b>. I've rated my skills the same way. The key explains each level, and you can click one to filter.</p></div>
   </div>
   <div class="review">
     <aside class="card summary rv">
-      <h4>Analysis summary</h4>
-      <div class="acc">
-        <div><b style="color:var(--brilliant)">2</b><span>Brilliant moves</span></div>
-        <div><b style="color:var(--best)">12</b><span>Skills analysed</span></div>
-      </div>
+      <h4>Key</h4>
       <div class="tally" id="tally">
-        <button data-f="all" class="on"><i style="background:#4a5a52">≡</i>All moves<em id="c-all"></em></button>
-        <button data-f="brilliant"><i style="background:var(--brilliant)">!!</i>Brilliant<em style="color:var(--brilliant)"></em></button>
-        <button data-f="great"><i style="background:var(--great)">!</i>Great<em style="color:var(--great)"></em></button>
-        <button data-f="best"><i style="background:var(--best)">★</i>Best<em style="color:var(--best)"></em></button>
-        <button data-f="good"><i style="background:var(--good)">✓</i>Good<em style="color:var(--good)"></em></button>
-        <button data-f="book"><i style="background:var(--book)">📖︎</i>Book<em style="color:var(--book)"></em></button>
+        <button data-f="all" class="on"><i style="background:#4a5a52">≡</i><span>All skills</span><em></em></button>
+        <button data-f="brilliant"><i style="background:var(--brilliant)">!!</i><span>Brilliant<small>My strongest, with results to show for it</small></span><em style="color:var(--brilliant)"></em></button>
+        <button data-f="great"><i style="background:var(--great)">!</i><span>Great<small>Strong</small></span><em style="color:var(--great)"></em></button>
+        <button data-f="best"><i style="background:var(--best)">★</i><span>Best<small>Used in real projects</small></span><em style="color:var(--best)"></em></button>
+        <button data-f="good"><i style="background:var(--good)">✓</i><span>Good<small>Working knowledge</small></span><em style="color:var(--good)"></em></button>
+        <button data-f="book"><i style="background:var(--book)">B</i><span>Book<small>Everyday tools</small></span><em style="color:var(--book)"></em></button>
       </div>
     </aside>
 
     <div class="skills" id="skills">
-      <div class="skill brilliant rv" data-c="brilliant"><span class="sq-corner">e4</span><span class="tag t-brilliant"><i>!!</i>Brilliant</span><h5>Communication</h5><p>Handling US and Canadian clients live on the phone, and teaching a room of 40+ students.</p></div>
-      <div class="skill brilliant rv" data-c="brilliant"><span class="sq-corner">d5</span><span class="tag t-brilliant"><i>!!</i>Brilliant</span><h5>Negotiation & Sales</h5><p>$10,279 gross profit and +254% monthly growth in four months.</p></div>
-      <div class="skill rv" data-c="great"><span class="sq-corner">c4</span><span class="tag t-great"><i>!</i>Great</span><h5>Financial Analysis & Markets</h5><p>Sharpened at the Wharton Investment Competition and the economics olympiads.</p></div>
-      <div class="skill rv" data-c="great"><span class="sq-corner">f3</span><span class="tag t-great"><i>!</i>Great</span><h5>Business Planning</h5><p>Building a plan from the opening to the endgame.</p></div>
-      <div class="skill rv" data-c="great"><span class="sq-corner">g2</span><span class="tag t-great"><i>!</i>Great</span><h5>Market Research</h5><p>Reading the position before choosing a move.</p></div>
-      <div class="skill rv" data-c="best"><span class="sq-corner">b3</span><span class="tag t-best"><i>★</i>Best</span><h5>Python · Pandas · NumPy</h5><p>Churn analysis and a random forest model in the BCG simulation.</p></div>
-      <div class="skill rv" data-c="best"><span class="sq-corner">h4</span><span class="tag t-best"><i>★</i>Best</span><h5>Data Visualisation</h5><p>Turning trends into charts people can act on.</p></div>
-      <div class="skill rv" data-c="good"><span class="sq-corner">a3</span><span class="tag t-good"><i>✓</i>Good</span><h5>SQL & Microsoft Access</h5><p>Querying and structuring relational data.</p></div>
-      <div class="skill rv" data-c="good"><span class="sq-corner">e2</span><span class="tag t-good"><i>✓</i>Good</span><h5>Excel</h5><p>Analysis, formulas and reporting.</p></div>
-      <div class="skill rv" data-c="good"><span class="sq-corner">d2</span><span class="tag t-good"><i>✓</i>Good</span><h5>HTML</h5><p>The basics of the web, from the Essential Web course.</p></div>
-      <div class="skill rv" data-c="book"><span class="sq-corner">c1</span><span class="tag t-book"><i>📖︎</i>Book</span><h5>Microsoft Office</h5><p>Proficient. Standard theory, played without thinking.</p></div>
-      <div class="skill rv" data-c="book"><span class="sq-corner">f1</span><span class="tag t-book"><i>📖︎</i>Book</span><h5>Google Workspace</h5><p>Proficient in Google Apps for Education and Google Apps for Work.</p></div>
+      <div class="skill brilliant rv" data-c="brilliant"><span class="tag t-brilliant"><i>!!</i>Brilliant</span><h5>Communication</h5><p>Handling US and Canadian clients live on the phone, and teaching groups of 40+ students.</p></div>
+      <div class="skill brilliant rv" data-c="brilliant"><span class="tag t-brilliant"><i>!!</i>Brilliant</span><h5>Negotiation &amp; Sales</h5><p>$10,279 gross profit and +254% monthly growth in four months.</p></div>
+      <div class="skill rv" data-c="great"><span class="tag t-great"><i>!</i>Great</span><h5>Team Leadership</h5><p>Led a five-person team at the SQB Hackathon 2026.</p></div>
+      <div class="skill rv" data-c="great"><span class="tag t-great"><i>!</i>Great</span><h5>Financial Analysis &amp; Markets</h5><p>Wharton Investment Competition and the economics olympiads.</p></div>
+      <div class="skill rv" data-c="great"><span class="tag t-great"><i>!</i>Great</span><h5>Business Planning &amp; Market Research</h5><p>Understanding the situation before choosing a plan.</p></div>
+      <div class="skill rv" data-c="best"><span class="tag t-best"><i>★</i>Best</span><h5>Python · Pandas · NumPy</h5><p>Churn analysis and a random forest model in the BCG simulation.</p></div>
+      <div class="skill rv" data-c="best"><span class="tag t-best"><i>★</i>Best</span><h5>Backend · FastAPI</h5><p>Built the backend for the SQB hackathon project.</p></div>
+      <div class="skill rv" data-c="best"><span class="tag t-best"><i>★</i>Best</span><h5>Data Visualisation</h5><p>Turning trends into charts people can act on.</p></div>
+      <div class="skill rv" data-c="good"><span class="tag t-good"><i>✓</i>Good</span><h5>SQL &amp; Microsoft Access</h5><p>Querying and structuring relational data.</p></div>
+      <div class="skill rv" data-c="good"><span class="tag t-good"><i>✓</i>Good</span><h5>Web: HTML, React, TypeScript</h5><p>Used across Review Lens and EduWatt.</p></div>
+      <div class="skill rv" data-c="good"><span class="tag t-good"><i>✓</i>Good</span><h5>Excel</h5><p>Analysis, formulas and reporting.</p></div>
+      <div class="skill rv" data-c="book"><span class="tag t-book"><i>B</i>Book</span><h5>Microsoft Office &amp; Google Workspace</h5><p>Proficient, used every day.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= TROPHIES ================= -->
+<!-- ================= AWARDS ================= -->
 <section id="trophies">
   <div class="sec-head rv">
     <span class="glyph bigpiece">♛</span>
-    <div><div class="kicker">Move 4 · Tournament results</div><h2>Trophy <em>cabinet</em></h2></div>
+    <div><div class="kicker">♕ Tournament results</div><h2>Awards &amp; <em>honors</em></h2></div>
   </div>
   <div class="trophies">
     <div class="card trophy rv"><div class="medal gold"><span class="glyph">♚</span></div><div class="res">1st place</div><h5>National Geography Olympiad</h5><p>2023–2024 · Winner</p></div>
     <div class="card trophy rv"><div class="medal silver"><span class="glyph">♛</span></div><div class="res">Top 10</div><h5>International Economics Olympiad (IEO)</h5><p>2023 · Republic stage</p></div>
     <div class="card trophy rv"><div class="medal bronze"><span class="glyph">♜</span></div><div class="res">Semi-finalist</div><h5>Climate Science Olympiad</h5><p>2023</p></div>
     <div class="card trophy rv"><div class="medal green"><span class="glyph">♝</span></div><div class="res">Participant</div><h5>Wharton Investment Competition</h5><p>University of Pennsylvania · Jun 17 – Jul 19, 2024</p></div>
-    <div class="card trophy rv"><div class="medal green"><span class="glyph">♞</span></div><div class="res">1500 ELO</div><h5>Competitive chess</h5><p>Avid player since March 2022</p></div>
+    <div class="card trophy rv"><div class="medal green"><span class="glyph">♞</span></div><div class="res">Participant</div><h5>SQB Hackathon 2026</h5><p>Fintech edition · Team Lead</p></div>
+    <div class="card trophy rv"><div class="medal green"><span class="glyph">♟</span></div><div class="res">1500 ELO</div><h5>Chess</h5><p>Playing regularly since March 2022</p></div>
   </div>
-  <p class="crosstable rv">Score so far: 5 events · 1 gold · many more rounds to play</p>
 </section>
 
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="endgame">
     <div class="rv">
-      <div class="kicker">Move 5 · The Endgame</div>
-      <h2 style="margin-top:8px">Your move.</h2>
-      <p class="sec-sub" style="margin-top:14px">Open to internships, analyst roles, projects, or a friendly game of chess. Send an invitation and I'll accept.</p>
+      <div class="kicker">♔ The endgame</div>
+      <h2 style="margin-top:8px"><em>Contact</em></h2>
+      <p class="sec-sub" style="margin-top:14px">I'm open to internships, analyst roles and projects. I'm also always up for a game of chess. Your move.</p>
       <div class="contact-links">
         <a href="mailto:jahongirmirzokadirov067@gmail.com"><span class="glyph">♔</span><div><small>Email</small><b>jahongirmirzokadirov067@gmail.com</b></div></a>
         <a href="https://www.linkedin.com/in/jahongirmirzo-kodirov-5a0659328/" target="_blank" rel="noopener"><span class="glyph">♕</span><div><small>LinkedIn</small><b>Jahongirmirzo Kodirov</b></div></a>
+        <a href="https://github.com/Jonyme11" target="_blank" rel="noopener"><span class="glyph">♖</span><div><small>GitHub</small><b>Jonyme11</b></div></a>
       </div>
     </div>
     <div class="rv" style="text-align:center">
       <div class="mini" id="mini" aria-label="Checkmate position"></div>
       <div class="result" style="margin-top:22px">1–0</div>
-      <div style="color:var(--muted);font:500 13px var(--mono)">Checkmate · Good game</div>
+      <div style="color:var(--muted);font:500 13px var(--mono)">Checkmate · Thanks for visiting</div>
     </div>
   </div>
 </section>
@@ -665,7 +714,7 @@
     const p = max > 0 ? Math.min(1, scrollY / max) : 0;
     evalW.style.height = (52 + p * 48) + "%";
     evalL.textContent = p > .97 ? "1–0" : p > .9 ? "+M1" : "+" + (0.3 + p * 7.5).toFixed(1);
-    let cur = 0;
+    let cur = -1;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
     navLinks.forEach((a, i) => a.classList.toggle("active", i === cur));
   }
@@ -708,12 +757,11 @@
       setTimeout(() => busy = false, 450);
     }, 880);
   }
-  const navInfo = Object.fromEntries(navLinks.map((a, i) => [a.getAttribute("href"), {g: a.dataset.glyph, c: a.dataset.cap, n: ["1.","2.","3.","4.","5.","6."][i]}]));
-  const solidOf = {"♙":"♟","♘":"♞","♗":"♝","♖":"♜","♕":"♛","♔":"♚"};
   document.querySelectorAll('nav.pieces a, a[data-nav]').forEach(a => a.addEventListener("click", e => {
     const h = a.getAttribute("href"); e.preventDefault();
-    const inf = navInfo[h] || {};
-    go(h, solidOf[inf.g] || "♞", inf.c || "", ({"#home":"1. e4","#profile":"2. Nf3","#game":"3. Bc4","#review":"4. O-O","#trophies":"5. Qh5","#contact":"6. Qxf7#"})[h]);
+    const n = document.querySelector(`nav.pieces a[href="${h}"]`);
+    if (n) go(h, n.dataset.glyph, n.dataset.cap, n.dataset.move);
+    else go(h, "♞", "About me", "1. e4");
   }));
 })();
 </script>
