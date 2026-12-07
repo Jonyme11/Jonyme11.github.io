@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jahongirmirzo Kodirov — Every Move Counts</title>
+<meta name="description" content="Jahongirmirzo Kodirov — Computer Science student at Westminster International University in Tashkent, state-scholarship recipient, analyst and chess player.">
+<meta property="og:title" content="Jahongirmirzo Kodirov — Every Move Counts">
+<meta property="og:description" content="CS student at WIUT · Data & business analytics · 1500 ELO chess player.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23769656'/><text x='50' y='78' font-size='78' text-anchor='middle' fill='%23f7f3e8'>♞</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1311; --bg2:#131a17; --panel:#18211d; --panel2:#1f2a25; --line:#2b3a33;
+    --ink:#f2efe6; --muted:#9aa79f;
+    --light:#eeeed2; --dark:#769656; --gold:#e3b341;
+    --brilliant:#26c2a3; --great:#5b9bd5; --best:#81b64c; --excellent:#96bc4b; --good:#8fa58a; --book:#b08d64;
+    --hl:rgba(246,246,105,.55);
+    --piece: "DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2","Arial Unicode MS",serif;
+    --serif:"Playfair Display",Georgia,serif;
+    --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;
+    background-image:
+      linear-gradient(45deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.018) 75%),
+      linear-gradient(45deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.018) 75%);
+    background-size:96px 96px;background-position:0 0,48px 48px;}
+  a{color:inherit}
+  .glyph{font-family:var(--piece);font-variant-emoji:text;line-height:1}
+
+  /* ---------- Evaluation bar ---------- */
+  .eval{position:fixed;left:0;top:0;bottom:0;width:14px;background:#2a2a2a;z-index:50;box-shadow:2px 0 12px rgba(0,0,0,.4)}
+  .eval .white{position:absolute;left:0;right:0;bottom:0;height:52%;background:#f4f4f0;transition:height .15s linear}
+  .eval-label{position:fixed;left:20px;bottom:16px;z-index:50;font:700 12px var(--mono);background:var(--panel);border:1px solid var(--line);
+    padding:4px 8px;border-radius:6px;color:var(--ink)}
+  .eval-label small{color:var(--muted);font-weight:500;margin-right:4px}
+
+  /* ---------- Nav ---------- */
+  nav.pieces{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:2px;padding:6px;border-radius:14px;
+    background:rgba(20,28,24,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  nav.pieces a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;padding:6px 12px 5px;border-radius:9px;color:var(--muted);transition:.25s}
+  nav.pieces a .glyph{font-size:24px;color:var(--ink);transition:transform .25s}
+  nav.pieces a span.lbl{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  nav.pieces a:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+  nav.pieces a:hover .glyph{transform:translateY(-3px)}
+  nav.pieces a.active{background:var(--dark);color:#fff}
+  nav.pieces a.active .glyph{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  nav.pieces a.active::after{content:"";position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 2px rgba(246,246,105,.65)}
+
+  main{padding-left:14px}
+  section{position:relative;min-height:100vh;padding:130px 6vw 90px;max-width:1240px;margin:0 auto}
+  .sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head .bigpiece{font-size:84px;color:var(--light);text-shadow:0 6px 0 rgba(0,0,0,.35);line-height:.9}
+  .kicker{font:700 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  h2{font-family:var(--serif);font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1.05}
+  h2 em{font-style:italic;font-weight:600;color:var(--best)}
+  .sec-sub{color:var(--muted);max-width:620px;margin-top:8px}
+
+  /* ---------- Hero ---------- */
+  #home{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6vw;padding-top:120px}
+  .hero-text .kicker{margin-bottom:18px;display:inline-flex;gap:10px;align-items:center}
+  .hero-text .kicker::before{content:"";width:28px;height:2px;background:var(--gold)}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,6.4vw,86px);line-height:.98;letter-spacing:-.01em}
+  h1 .last{display:block;color:var(--light);-webkit-text-stroke:0;opacity:.9}
+  .tagline{margin-top:22px;font-size:clamp(16px,1.5vw,19px);color:#cfd6cf;max-width:520px}
+  .tagline b{color:var(--ink)}
+  .hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);transition:.2s;cursor:pointer;color:var(--ink)}
+  .btn .glyph{font-size:20px}
+  .btn.primary{background:var(--best);border-color:var(--best);color:#fff;box-shadow:0 4px 0 #5d8a32}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #5d8a32}
+  .btn:hover{border-color:#4a5e54}
+  .hero-stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+  .hero-stats div{border-left:2px solid var(--line);padding-left:14px}
+  .hero-stats b{display:block;font:700 22px var(--mono);color:var(--ink)}
+  .hero-stats span{font-size:12.5px;color:var(--muted)}
+
+  .board-wrap{position:relative}
+  .player{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 2px}
+  .player .av{width:30px;height:30px;border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .player .name{font-weight:600}
+  .player .rt{color:var(--muted);font-family:var(--mono);font-size:12.5px}
+  .player .clock{margin-left:auto;font:700 15px var(--mono);padding:4px 10px;border-radius:5px;background:#262626;color:#bbb}
+  .player .clock.on{background:#f4f4f0;color:#111}
+  .board{position:relative;width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px #2b231b,0 0 0 7px #3a2f24;user-select:none}
+  .squares{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+  .sq{position:relative}
+  .sq.l{background:var(--light)} .sq.d{background:var(--dark)}
+  .sq.hl::after{content:"";position:absolute;inset:0;background:var(--hl)}
+  .sq .co{position:absolute;font:700 10px var(--sans);opacity:.9}
+  .sq .co.f{right:3px;bottom:1px} .sq .co.r{left:3px;top:2px}
+  .sq.l .co{color:var(--dark)} .sq.d .co{color:var(--light)}
+  .pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;display:grid;place-items:center;font-size:clamp(26px,4.6vw,58px);
+    transition:transform .55s cubic-bezier(.45,.05,.25,1),opacity .3s;z-index:2;cursor:default}
+  .pc.w{color:#fbfaf5;text-shadow:0 0 1px #000,0 0 1px #000,1px 1px 0 #333,-1px -1px 0 #333,1px -1px 0 #333,-1px 1px 0 #333,0 3px 3px rgba(0,0,0,.35)}
+  .pc.b{color:#1d1d1d;text-shadow:0 2px 2px rgba(0,0,0,.35),0 0 1px rgba(255,255,255,.35)}
+  .pc.moving{z-index:5}
+  .pc.gone{opacity:0}
+  .annot{position:absolute;width:12.5%;height:12.5%;z-index:6;pointer-events:none;opacity:0;transition:opacity .25s}
+  .annot.show{opacity:1}
+  .annot i{position:absolute;top:-10%;right:-10%;width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 clamp(9px,1.2vw,14px) var(--sans);color:#fff;font-style:normal;
+    box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .movelist{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 2px;font:500 13px var(--mono);color:var(--muted);min-height:44px;align-items:center}
+  .movelist .n{color:#5f6d66;margin:0 2px 0 8px}
+  .movelist .mv{padding:2px 6px;border-radius:4px}
+  .movelist .mv.cur{background:var(--panel2);color:var(--ink)}
+  .replay{background:none;border:1px solid var(--line);color:var(--muted);font:600 12px var(--sans);padding:4px 10px;border-radius:6px;cursor:pointer;margin-left:auto}
+  .replay:hover{color:var(--ink)}
+  .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--muted);font:600 11px var(--mono);letter-spacing:.2em;text-align:center;animation:bob 2.4s infinite}
+  .scroll-hint .glyph{display:block;font-size:22px;margin-bottom:4px;color:var(--ink)}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  /* ---------- Profile ---------- */
+  .profile{display:grid;grid-template-columns:340px 1fr;gap:28px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;position:relative;overflow:hidden}
+  .pcard .top{display:flex;gap:16px;align-items:center}
+  .pcard .ava{width:84px;height:84px;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;position:relative;flex-shrink:0}
+  .pcard .ava i:nth-child(odd){background:var(--light)} .pcard .ava i:nth-child(even){background:var(--dark)}
+  .pcard .ava i:nth-child(n+5):nth-child(-n+8):nth-child(odd){background:var(--dark)}
+  .pcard .ava i:nth-child(n+5):nth-child(-n+8):nth-child(even){background:var(--light)}
+  .pcard .ava i:nth-child(n+13):nth-child(odd){background:var(--dark)}
+  .pcard .ava i:nth-child(n+13):nth-child(even){background:var(--light)}
+  .pcard .ava b{position:absolute;inset:0;display:grid;place-items:center;font:800 32px var(--serif);color:#fff;background:rgba(20,30,25,.55)}
+  .pcard h3{font-size:19px;line-height:1.25}
+  .pcard .flag{font-size:12px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}
+  .badge{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.05em;background:var(--gold);color:#1a1300;padding:2px 6px;border-radius:4px;margin-right:6px}
+  .ratings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .ratings div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .ratings .glyph{font-size:18px;color:var(--light)}
+  .ratings b{display:block;font:700 20px var(--mono);margin-top:4px}
+  .ratings span{font-size:11.5px;color:var(--muted)}
+  .langs{margin-top:22px}
+  .langs h4,.card h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:700}
+  .lang{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+  .lang .glyph{font-size:26px;width:30px;text-align:center;color:var(--light)}
+  .lang small{color:var(--muted);display:block;font-size:12px;line-height:1.2}
+  .about p{font-size:17px;color:#d6dcd6;margin-bottom:16px}
+  .about p b{color:var(--ink)}
+  .about .quote{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--light);border-left:3px solid var(--best);padding-left:18px;margin:26px 0}
+  .edu{display:grid;gap:14px;margin-top:8px}
+  .edu .row{display:flex;gap:16px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .edu .row .glyph{font-size:30px;color:var(--light);width:36px;text-align:center}
+  .edu .row h5{font-size:15.5px}
+  .edu .row .when{font:500 12px var(--mono);color:var(--muted)}
+  .edu .row p{font-size:14px;color:#c4ccc5;margin:4px 0 0}
+  .chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);margin:6px 6px 0 0;color:#cdd5ce}
+
+  /* ---------- Game record (experience) ---------- */
+  .pgn{display:grid;grid-template-columns:1fr;gap:18px;position:relative}
+  .pgn::before{content:"";position:absolute;left:39px;top:20px;bottom:20px;width:2px;background:repeating-linear-gradient(var(--line) 0 8px,transparent 8px 14px)}
+  .move{display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:start}
+  .move .no{position:relative;z-index:1;width:80px;height:80px;display:grid;place-items:center;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:center}
+  .move .no b{display:block;font:700 18px var(--mono)}
+  .move .no small{display:block;font:500 10px var(--mono);color:var(--muted);letter-spacing:.08em}
+  .move .card{padding:24px 26px}
+  .move .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .move h3{font-size:20px}
+  .move .role{color:var(--muted);font-size:14.5px}
+  .move .date{margin-left:auto;font:500 12.5px var(--mono);color:var(--muted)}
+  .move ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .move li{position:relative;padding-left:22px;color:#cfd6cf;font-size:15px}
+  .move li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;background:var(--dark);transform:rotate(45deg)}
+  .tag{display:inline-flex;align-items:center;gap:7px;font:700 12px var(--sans);padding:4px 10px 4px 4px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
+  .tag i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 10.5px var(--sans);color:#fff;font-style:normal}
+  .t-brilliant i{background:var(--brilliant)} .t-brilliant{color:var(--brilliant)}
+  .t-great i{background:var(--great)} .t-great{color:var(--great)}
+  .t-best i{background:var(--best)} .t-best{color:var(--best)}
+  .t-excellent i{background:var(--excellent)} .t-excellent{color:var(--excellent)}
+  .t-good i{background:var(--good)} .t-good{color:var(--good)}
+  .t-book i{background:var(--book)} .t-book{color:var(--book)}
+  .move.brilliant .card{border-color:rgba(38,194,163,.55);box-shadow:0 0 0 1px rgba(38,194,163,.25),0 20px 50px -20px rgba(38,194,163,.35)}
+  .move.brilliant .no{background:var(--brilliant);border-color:var(--brilliant);color:#fff}
+  .move.brilliant .no small{color:rgba(255,255,255,.8)}
+  .move.live .no{border-color:var(--gold)}
+  .move.live .no::after{content:"";position:absolute;inset:-5px;border-radius:15px;border:2px solid var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+  .metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .metric{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:130px}
+  .metric b{display:block;font:700 22px var(--mono);color:var(--brilliant)}
+  .metric span{font-size:12px;color:var(--muted)}
+  .spark{display:flex;align-items:flex-end;gap:6px;height:56px;margin-left:auto;padding:0 6px}
+  .spark div{width:26px;background:linear-gradient(var(--brilliant),rgba(38,194,163,.25));border-radius:4px 4px 0 0;position:relative;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+  .spark div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:500 10px var(--mono);color:var(--muted)}
+  .comment{margin-top:16px;font-size:13.5px;color:var(--muted);font-style:italic;border-top:1px dashed var(--line);padding-top:12px}
+  .comment b{font-style:normal;color:var(--ink)}
+
+  /* ---------- Game review (skills) ---------- */
+  .review{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+  .summary h4{margin-bottom:16px}
+  .acc{display:flex;gap:12px;margin-bottom:20px}
+  .acc div{flex:1;background:var(--bg2);border-radius:10px;padding:14px;text-align:center;border:1px solid var(--line)}
+  .acc b{font:700 26px var(--mono);display:block}
+  .acc span{font-size:11.5px;color:var(--muted)}
+  .tally{display:grid;gap:4px}
+  .tally button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--ink);font:500 14.5px var(--sans);padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
+  .tally button:hover,.tally button.on{background:var(--panel2)}
+  .tally button i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--sans);color:#fff;font-style:normal}
+  .tally button em{margin-left:auto;font:700 14px var(--mono);font-style:normal}
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .3s,opacity .3s,border-color .3s;position:relative}
+  .skill:hover{transform:translateY(-4px)}
+  .skill.dim{opacity:.25;transform:scale(.97)}
+  .skill .tag{margin-bottom:12px}
+  .skill h5{font-size:16.5px;margin-bottom:4px}
+  .skill p{font-size:13.5px;color:var(--muted)}
+  .skill .sq-corner{position:absolute;top:14px;right:14px;font:700 11px var(--mono);color:#56655d}
+  .skill.brilliant{border-color:rgba(38,194,163,.5);background:linear-gradient(160deg,rgba(38,194,163,.12),var(--panel) 55%)}
+
+  /* ---------- Trophies ---------- */
+  .trophies{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .trophy{text-align:center;padding:30px 22px}
+  .trophy .medal{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:40px;color:#fff;position:relative}
+  .trophy .medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(255,255,255,.18)}
+  .gold{background:radial-gradient(circle at 35% 30%,#ffe08a,#c9921c)} .silver{background:radial-gradient(circle at 35% 30%,#f1f4f7,#8a96a3)}
+  .bronze{background:radial-gradient(circle at 35% 30%,#f2c093,#9c5f2c)} .green{background:radial-gradient(circle at 35% 30%,#a8d27e,#4e7a2a)}
+  .trophy .medal .glyph{text-shadow:0 2px 3px rgba(0,0,0,.35)}
+  .trophy .res{font:700 12px var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+  .trophy h5{font-size:17px;margin:8px 0 6px;line-height:1.35}
+  .trophy p{font-size:13.5px;color:var(--muted)}
+  .crosstable{margin-top:26px;font:500 13px var(--mono);color:var(--muted);text-align:center}
+
+  /* ---------- Endgame ---------- */
+  #contact{display:flex;flex-direction:column;justify-content:center}
+  .endgame{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+  .mini{width:100%;max-width:380px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #2b231b,0 20px 50px rgba(0,0,0,.5);margin:0 auto}
+  .mini div{display:grid;place-items:center;font-size:clamp(22px,3.6vw,40px)}
+  .mini .l{background:var(--light)} .mini .d{background:var(--dark)}
+  .mini .chk{background:radial-gradient(circle,#ff4b4b 0%,rgba(255,75,75,.55) 45%,transparent 75%),var(--dark)}
+  .mini .chk.l{background:radial-gradient(circle,#ff4b4b 0%,rgba(255,75,75,.55) 45%,transparent 75%),var(--light)}
+  .result{font:800 clamp(60px,9vw,120px) var(--serif);line-height:1;color:var(--light)}
+  .contact-links{display:grid;gap:12px;margin-top:28px;max-width:460px}
+  .contact-links a{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:.25s}
+  .contact-links a:hover{border-color:var(--best);transform:translateX(6px)}
+  .contact-links .glyph{font-size:28px;color:var(--light);width:32px;text-align:center}
+  .contact-links small{display:block;color:var(--muted);font-size:12px}
+  .contact-links b{font-weight:600;font-size:15px;word-break:break-all}
+  footer{text-align:center;padding:40px 20px 60px;color:#5f6d66;font:500 12.5px var(--mono)}
+
+  /* ---------- Reveal ---------- */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- Board-wipe transition ---------- */
+  .wipe{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);pointer-events:none}
+  .wipe i{transform:scale(0);transition:transform .32s cubic-bezier(.5,0,.3,1)}
+  .wipe i.l{background:var(--light)} .wipe i.d{background:var(--dark)}
+  .wipe.on i{transform:scale(1.02)}
+  .wipe-piece{position:fixed;z-index:101;font-size:min(22vw,22vh);pointer-events:none;color:#fbfaf5;opacity:0;
+    text-shadow:0 0 2px #000,2px 2px 0 #222,-2px -2px 0 #222,2px -2px 0 #222,-2px 2px 0 #222,0 18px 30px rgba(0,0,0,.45);transition:opacity .2s}
+  .wipe-caption{position:fixed;z-index:101;left:50%;bottom:12vh;transform:translateX(-50%);font:800 clamp(18px,3vw,30px) var(--serif);color:#1d2a1a;background:var(--light);
+    padding:8px 20px;border-radius:8px;opacity:0;transition:opacity .2s;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+  .wipe-caption span{font-family:var(--mono);font-size:.7em;color:var(--dark);margin-right:10px}
+
+  @media (max-width:960px){
+    #home,.profile,.review,.endgame{grid-template-columns:1fr}
+    #home{padding-top:110px}
+    .board-wrap{max-width:520px;width:100%;margin:0 auto}
+    .spark{margin:14px 0 0}
+  }
+  @media (max-width:640px){
+    nav.pieces{top:auto;bottom:12px}
+    nav.pieces a{padding:6px 8px 5px}
+    nav.pieces a span.lbl{font-size:9px}
+    section{padding:70px 22px 80px}
+    #home{padding-top:60px}
+    .sec-head .bigpiece{font-size:60px}
+    .move{grid-template-columns:1fr}
+    .move .no{width:auto;height:auto;display:flex;gap:10px;justify-content:flex-start;padding:8px 14px}
+    .move .no b,.move .no small{display:inline}
+    .pgn::before{display:none}
+    .move .date{margin-left:0;width:100%}
+    .eval{width:8px} main{padding-left:8px}
+    .eval-label{display:none}
+    .scroll-hint{display:none}
+    body{padding-bottom:70px}
+    .contact-links b{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="eval" aria-hidden="true"><div class="white" id="evalWhite"></div></div>
+<div class="eval-label" id="evalLabel" aria-hidden="true"><small>EVAL</small><span>+0.3</span></div>
+
+<nav class="pieces" aria-label="Sections">
+  <a href="#home" data-cap="The Opening" data-glyph="♙"><span class="glyph">♙</span><span class="lbl">Start</span></a>
+  <a href="#profile" data-cap="Player Profile" data-glyph="♘"><span class="glyph">♘</span><span class="lbl">About</span></a>
+  <a href="#game" data-cap="The Middlegame" data-glyph="♗"><span class="glyph">♗</span><span class="lbl">Moves</span></a>
+  <a href="#review" data-cap="Game Review" data-glyph="♖"><span class="glyph">♖</span><span class="lbl">Skills</span></a>
+  <a href="#trophies" data-cap="Tournament Results" data-glyph="♕"><span class="glyph">♕</span><span class="lbl">Honors</span></a>
+  <a href="#contact" data-cap="The Endgame" data-glyph="♔"><span class="glyph">♔</span><span class="lbl">Contact</span></a>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="home">
+  <div class="hero-text">
+    <div class="kicker">White to move · Tashkent, UZ</div>
+    <h1>Jahongirmirzo<span class="last">Kodirov</span></h1>
+    <p class="tagline">Computer Science student at <b>Westminster International University in Tashkent</b> on a full state scholarship. I work on data, business analysis and talking with clients, and I think about my career the way I play chess: <b>one move at a time, a few moves ahead</b>.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#game" data-nav><span class="glyph">♘</span> See my moves</a>
+      <a class="btn" href="#contact" data-nav><span class="glyph">♔</span> Challenge me</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>1500</b><span>Chess ELO</span></div>
+      <div><b>$10,279</b><span>Gross profit in 4 months</span></div>
+      <div><b>1st</b><span>National Geography Olympiad</span></div>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="player"><div class="av" style="background:#3a3a3a">?</div><span class="name">Your Next Opportunity</span><span class="rt">(????)</span><span class="clock" id="clockB">10:00</span></div>
+    <div class="board" id="board">
+      <div class="squares" id="squares"></div>
+    </div>
+    <div class="player"><div class="av" style="background:var(--best);color:#fff">JK</div><span class="name">J. Kodirov</span><span class="rt">(1500)</span><span class="clock on" id="clockW">10:00</span></div>
+    <div class="movelist" id="movelist"></div>
+  </div>
+  <a class="scroll-hint" href="#profile" data-nav style="text-decoration:none"><span class="glyph">♞</span>SCROLL TO PLAY</a>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section id="profile">
+  <div class="sec-head rv">
+    <span class="glyph bigpiece">♞</span>
+    <div><div class="kicker">Move 1 · The Opening</div><h2>Player <em>profile</em></h2></div>
+  </div>
+  <div class="profile">
+    <aside class="card pcard rv">
+      <div class="top">
+        <div class="ava"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>JK</b></div>
+        <div>
+          <h3>Jahongirmirzo Kodirov</h3>
+          <div class="flag"><span class="badge">CS</span>Tashkent, Uzbekistan</div>
+        </div>
+      </div>
+      <div class="ratings">
+        <div><span class="glyph">♚</span><b>1500</b><span>Chess ELO</span></div>
+        <div><span class="glyph">♛</span><b>4.87</b><span>School GPA</span></div>
+        <div><span class="glyph">♜</span><b>100%</b><span>Tuition scholarship</span></div>
+        <div><span class="glyph">♝</span><b>40+</b><span>Students taught</span></div>
+      </div>
+      <div class="langs">
+        <h4>Languages · ranked by piece</h4>
+        <div class="lang"><span class="glyph">♔</span><div>Uzbek<small>Native: the king of the board</small></div></div>
+        <div class="lang"><span class="glyph">♕</span><div>English<small>Proficient: covers every direction</small></div></div>
+        <div class="lang"><span class="glyph">♘</span><div>Russian<small>Conversational: jumps in when needed</small></div></div>
+      </div>
+    </aside>
+
+    <div class="about rv">
+      <p>I'm a first-year <b>Computer Science</b> student at Westminster International University in Tashkent (WIUT). I got in on a <b>state scholarship that covers full tuition</b>. Most of what I do sits between <b>data, business and people</b>.</p>
+      <p>I've closed sales with travel clients in the US and Canada, built a churn-prediction model in BCG's data science simulation, coordinated freight between drivers and brokers, and taught SAT Math to more than 40 students. Each one taught me something different about reading a position and committing to a plan.</p>
+      <div class="quote">"Every move must have a purpose."</div>
+      <h4 style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;font-weight:700">Opening preparation · Education</h4>
+      <div class="edu">
+        <div class="row"><span class="glyph">♜</span><div>
+          <h5>Westminster International University in Tashkent</h5>
+          <div class="when">Sep 2025 – Jun 2029</div>
+          <p>State-scholarship recipient (full tuition financial aid)</p>
+          <span class="chip">Computer Science</span><span class="chip">Fundamentals of Statistics</span><span class="chip">Introduction to IT</span><span class="chip">Visual Programming</span><span class="chip">Essential Web</span>
+        </div></div>
+        <div class="row"><span class="glyph">♖</span><div>
+          <h5>Specialized Boarding School No. 1, Fergana</h5>
+          <div class="when">Sep 2022 – May 2025</div>
+          <p>Unweighted GPA: <b>4.87</b></p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAME / EXPERIENCE ================= -->
+<section id="game">
+  <div class="sec-head rv">
+    <span class="glyph bigpiece">♝</span>
+    <div><div class="kicker">Move 2 · The Middlegame</div><h2>The game <em>record</em></h2>
+    <p class="sec-sub">My experience written as a game score. Each position is annotated the way a coach would review it.</p></div>
+  </div>
+
+  <div class="pgn">
+    <article class="move rv">
+      <div class="no"><b>1. e4</b><small>DEC–MAY '25</small></div>
+      <div class="card">
+        <div class="head"><h3>Master SAT</h3><span class="role">Support Teacher</span><span class="tag t-great"><i>!</i>Great move</span><span class="date">December – May 2025</span></div>
+        <ul>
+          <li>Taught SAT Math to <b>40+ students</b>, covering core concepts, strategies and timed practice.</li>
+          <li>Prepared and solved problems from College Board materials and other sources to build mastery of each topic.</li>
+          <li>Reviewed student performance, found weak areas, and gave targeted explanations and practice to improve results.</li>
+        </ul>
+        <p class="comment"><b>Coach's note:</b> The classic first move. It takes the centre and opens lines for everything that follows.</p>
+      </div>
+    </article>
+
+    <article class="move rv">
+      <div class="no"><b>2. Nf3</b><small>JAN 2026</small></div>
+      <div class="card">
+        <div class="head"><h3>BCG Data Science Job Simulation</h3><span class="role">Forage</span><span class="tag t-best"><i>★</i>Best move</span><span class="date">January 2026</span></div>
+        <ul>
+          <li>Completed a customer churn analysis for PowerCo: identified the key client data and outlined a strategic investigation approach.</li>
+          <li>Analysed the data in <b>Python</b> with <b>Pandas</b> and <b>NumPy</b>, and used visualisations to interpret trends.</li>
+          <li>Engineered and tuned a <b>random forest</b> model that reached a <b>50% recall rate</b> in predicting customer churn.</li>
+        </ul>
+        <p class="comment"><b>Coach's note:</b> Developing pieces toward the centre. This built the analytical toolkit for the moves that came after.</p>
+      </div>
+    </article>
+
+    <article class="move brilliant rv">
+      <div class="no"><b>3. Bc4!!</b><small>MAY–SEP '26</small></div>
+      <div class="card">
+        <div class="head"><h3>Trevolution Group <span style="color:var(--muted);font-weight:500">(Dyninno Group)</span></h3><span class="role">Individual Travel Agent</span><span class="tag t-brilliant"><i>!!</i>Brilliant move</span><span class="date">May – September 2026</span></div>
+        <ul>
+          <li>Handled inbound general-line calls and follow-up messages for <b>US and Canadian customers</b>, helping clients through their travel inquiries.</li>
+          <li>Generated <b>$10,279 in gross profit</b> over four months. Monthly profit grew from $1,374 in June to $4,865 in August (<b>+254%</b>) after a training month in May.</li>
+          <li>Processed secure customer payments and learned the main US payment methods, transaction types and terminology.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><b>$10,279</b><span>Gross profit · 4 months</span></div>
+          <div class="metric"><b>+254%</b><span>Monthly growth, Jun → Aug</span></div>
+          <div class="spark" id="spark" aria-label="Monthly profit: June $1,374, August $4,865">
+            <div data-h="28"><span>Jun</span></div>
+            <div data-h="60"><span>Jul</span></div>
+            <div data-h="100"><span>Aug</span></div>
+          </div>
+        </div>
+        <p class="comment"><b>Engine says:</b> The most active square on the board. Sales growth more than tripled in two months.</p>
+      </div>
+    </article>
+
+    <article class="move live rv">
+      <div class="no"><b>4. O-O</b><small>NOW</small></div>
+      <div class="card">
+        <div class="head"><h3>ANN Logistics</h3><span class="role">Logistics Update Operator</span><span class="tag t-excellent"><i>👍︎</i>Excellent · in progress</span><span class="date">November 2026 – Present</span></div>
+        <ul>
+          <li>Monitor shipment progress and communicate with drivers and brokers to get and share delivery updates.</li>
+          <li>Give regular updates on estimated arrival times (ETAs), driver rest periods and shipment status.</li>
+          <li>Relay messages and confirmations between drivers and brokers, including Good-to-Go (GTG) updates.</li>
+          <li>Keep shipment information clear and accurate so daily operations run on time.</li>
+        </ul>
+        <p class="comment"><b>Coach's note:</b> Castling: the king is safe and the rooks are connected. This position is still being played.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SKILLS / REVIEW ================= -->
+<section id="review">
+  <div class="sec-head rv">
+    <span class="glyph bigpiece">♜</span>
+    <div><div class="kicker">Move 3 · Post-game analysis</div><h2>Game <em>review</em></h2>
+    <p class="sec-sub">The engine's classification of my skills. Click a category to filter.</p></div>
+  </div>
+  <div class="review">
+    <aside class="card summary rv">
+      <h4>Analysis summary</h4>
+      <div class="acc">
+        <div><b style="color:var(--brilliant)">2</b><span>Brilliant moves</span></div>
+        <div><b style="color:var(--best)">12</b><span>Skills analysed</span></div>
+      </div>
+      <div class="tally" id="tally">
+        <button data-f="all" class="on"><i style="background:#4a5a52">≡</i>All moves<em id="c-all"></em></button>
+        <button data-f="brilliant"><i style="background:var(--brilliant)">!!</i>Brilliant<em style="color:var(--brilliant)"></em></button>
+        <button data-f="great"><i style="background:var(--great)">!</i>Great<em style="color:var(--great)"></em></button>
+        <button data-f="best"><i style="background:var(--best)">★</i>Best<em style="color:var(--best)"></em></button>
+        <button data-f="good"><i style="background:var(--good)">✓</i>Good<em style="color:var(--good)"></em></button>
+        <button data-f="book"><i style="background:var(--book)">📖︎</i>Book<em style="color:var(--book)"></em></button>
+      </div>
+    </aside>
+
+    <div class="skills" id="skills">
+      <div class="skill brilliant rv" data-c="brilliant"><span class="sq-corner">e4</span><span class="tag t-brilliant"><i>!!</i>Brilliant</span><h5>Communication</h5><p>Handling US and Canadian clients live on the phone, and teaching a room of 40+ students.</p></div>
+      <div class="skill brilliant rv" data-c="brilliant"><span class="sq-corner">d5</span><span class="tag t-brilliant"><i>!!</i>Brilliant</span><h5>Negotiation & Sales</h5><p>$10,279 gross profit and +254% monthly growth in four months.</p></div>
+      <div class="skill rv" data-c="great"><span class="sq-corner">c4</span><span class="tag t-great"><i>!</i>Great</span><h5>Financial Analysis & Markets</h5><p>Sharpened at the Wharton Investment Competition and the economics olympiads.</p></div>
+      <div class="skill rv" data-c="great"><span class="sq-corner">f3</span><span class="tag t-great"><i>!</i>Great</span><h5>Business Planning</h5><p>Building a plan from the opening to the endgame.</p></div>
+      <div class="skill rv" data-c="great"><span class="sq-corner">g2</span><span class="tag t-great"><i>!</i>Great</span><h5>Market Research</h5><p>Reading the position before choosing a move.</p></div>
+      <div class="skill rv" data-c="best"><span class="sq-corner">b3</span><span class="tag t-best"><i>★</i>Best</span><h5>Python · Pandas · NumPy</h5><p>Churn analysis and a random forest model in the BCG simulation.</p></div>
+      <div class="skill rv" data-c="best"><span class="sq-corner">h4</span><span class="tag t-best"><i>★</i>Best</span><h5>Data Visualisation</h5><p>Turning trends into charts people can act on.</p></div>
+      <div class="skill rv" data-c="good"><span class="sq-corner">a3</span><span class="tag t-good"><i>✓</i>Good</span><h5>SQL & Microsoft Access</h5><p>Querying and structuring relational data.</p></div>
+      <div class="skill rv" data-c="good"><span class="sq-corner">e2</span><span class="tag t-good"><i>✓</i>Good</span><h5>Excel</h5><p>Analysis, formulas and reporting.</p></div>
+      <div class="skill rv" data-c="good"><span class="sq-corner">d2</span><span class="tag t-good"><i>✓</i>Good</span><h5>HTML</h5><p>The basics of the web, from the Essential Web course.</p></div>
+      <div class="skill rv" data-c="book"><span class="sq-corner">c1</span><span class="tag t-book"><i>📖︎</i>Book</span><h5>Microsoft Office</h5><p>Proficient. Standard theory, played without thinking.</p></div>
+      <div class="skill rv" data-c="book"><span class="sq-corner">f1</span><span class="tag t-book"><i>📖︎</i>Book</span><h5>Google Workspace</h5><p>Proficient in Google Apps for Education and Google Apps for Work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TROPHIES ================= -->
+<section id="trophies">
+  <div class="sec-head rv">
+    <span class="glyph bigpiece">♛</span>
+    <div><div class="kicker">Move 4 · Tournament results</div><h2>Trophy <em>cabinet</em></h2></div>
+  </div>
+  <div class="trophies">
+    <div class="card trophy rv"><div class="medal gold"><span class="glyph">♚</span></div><div class="res">1st place</div><h5>National Geography Olympiad</h5><p>2023–2024 · Winner</p></div>
+    <div class="card trophy rv"><div class="medal silver"><span class="glyph">♛</span></div><div class="res">Top 10</div><h5>International Economics Olympiad (IEO)</h5><p>2023 · Republic stage</p></div>
+    <div class="card trophy rv"><div class="medal bronze"><span class="glyph">♜</span></div><div class="res">Semi-finalist</div><h5>Climate Science Olympiad</h5><p>2023</p></div>
+    <div class="card trophy rv"><div class="medal green"><span class="glyph">♝</span></div><div class="res">Participant</div><h5>Wharton Investment Competition</h5><p>University of Pennsylvania · Jun 17 – Jul 19, 2024</p></div>
+    <div class="card trophy rv"><div class="medal green"><span class="glyph">♞</span></div><div class="res">1500 ELO</div><h5>Competitive chess</h5><p>Avid player since March 2022</p></div>
+  </div>
+  <p class="crosstable rv">Score so far: 5 events · 1 gold · many more rounds to play</p>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="endgame">
+    <div class="rv">
+      <div class="kicker">Move 5 · The Endgame</div>
+      <h2 style="margin-top:8px">Your move.</h2>
+      <p class="sec-sub" style="margin-top:14px">Open to internships, analyst roles, projects, or a friendly game of chess. Send an invitation and I'll accept.</p>
+      <div class="contact-links">
+        <a href="mailto:jahongirmirzokadirov067@gmail.com"><span class="glyph">♔</span><div><small>Email</small><b>jahongirmirzokadirov067@gmail.com</b></div></a>
+        <a href="https://www.linkedin.com/in/jahongirmirzo-kodirov-5a0659328/" target="_blank" rel="noopener"><span class="glyph">♕</span><div><small>LinkedIn</small><b>Jahongirmirzo Kodirov</b></div></a>
+      </div>
+    </div>
+    <div class="rv" style="text-align:center">
+      <div class="mini" id="mini" aria-label="Checkmate position"></div>
+      <div class="result" style="margin-top:22px">1–0</div>
+      <div style="color:var(--muted);font:500 13px var(--mono)">Checkmate · Good game</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>♞ Jahongirmirzo Kodirov · © <span id="yr"></span> · Every move counts</footer>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="wipe-piece glyph" id="wipePiece" aria-hidden="true">♞</div>
+<div class="wipe-caption" id="wipeCap" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const T = "︎"; // force text (non-emoji) glyphs
+  const G = {K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙"}; // use the same solid shape for both colours
+  const SOLID = {K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- Hero board ---------- */
+  const squares = document.getElementById("squares"), board = document.getElementById("board");
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const s = document.createElement("div");
+    s.className = "sq " + ((r + c) % 2 ? "d" : "l");
+    s.dataset.sq = "abcdefgh"[c] + (8 - r);
+    if (c === 0) s.innerHTML += `<span class="co r">${8 - r}</span>`;
+    if (r === 7) s.innerHTML += `<span class="co f">${"abcdefgh"[c]}</span>`;
+    squares.appendChild(s);
+  }
+  const start = ["rnbqkbnr","pppppppp","8","8","8","8","PPPPPPPP","RNBQKBNR"];
+  let pieces = {};
+  const pos = sq => ({c: "abcdefgh".indexOf(sq[0]), r: 8 - +sq[1]});
+  function place(el, sq){ const p = pos(sq); el.style.transform = `translate(${p.c*100}%,${p.r*100}%)`; }
+  function setup(){
+    board.querySelectorAll(".pc,.annot").forEach(e => e.remove());
+    squares.querySelectorAll(".hl").forEach(e => e.classList.remove("hl"));
+    pieces = {};
+    start.forEach((row, r) => {
+      let c = 0;
+      for (const ch of row) {
+        if (/\d/.test(ch)) { c += +ch; continue; }
+        const white = ch === ch.toUpperCase();
+        const el = document.createElement("div");
+        el.className = "pc glyph " + (white ? "w" : "b");
+        el.textContent = SOLID[ch.toUpperCase()] + T;
+        const sq = "abcdefgh"[c] + (8 - r);
+        place(el, sq); board.appendChild(el); pieces[sq] = el; c++;
+      }
+    });
+  }
+  // Italian Game
+  const game = [
+    ["e2","e4","e4"],["e7","e5","e5"],["g1","f3","Nf3"],["b8","c6","Nc6"],
+    ["f1","c4","Bc4","!!"],["f8","c5","Bc5"],["c2","c3","c3"],["g8","f6","Nf6"],
+    ["d2","d4","d4","!"],["e5","d4","exd4"],["c3","d4","cxd4"],["c5","b4","Bb4+"]
+  ];
+  const list = document.getElementById("movelist");
+  const clockW = document.getElementById("clockW"), clockB = document.getElementById("clockB");
+  let timer, step = 0, tW = 600, tB = 600;
+  const fmt = t => `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
+  function renderList(){
+    let h = "";
+    game.slice(0, step).forEach((m, i) => {
+      if (i % 2 === 0) h += `<span class="n">${i/2+1}.</span>`;
+      h += `<span class="mv${i===step-1?" cur":""}">${m[2]}${m[3]||""}</span>`;
+    });
+    if (step >= game.length) h += `<button class="replay" id="replay">↻ Replay</button>`;
+    list.innerHTML = h || `<span class="n" style="margin:0">Game starting…</span>`;
+    const rb = document.getElementById("replay"); if (rb) rb.onclick = restart;
+  }
+  function play(){
+    if (step >= game.length) return;
+    const [f, t, san, ann] = game[step];
+    const el = pieces[f];
+    if (pieces[t]) { const cap = pieces[t]; cap.classList.add("gone"); setTimeout(() => cap.remove(), 350); }
+    el.classList.add("moving"); place(el, t);
+    setTimeout(() => el.classList.remove("moving"), 600);
+    delete pieces[f]; pieces[t] = el;
+    squares.querySelectorAll(".hl").forEach(e => e.classList.remove("hl"));
+    squares.querySelector(`[data-sq="${f}"]`).classList.add("hl");
+    squares.querySelector(`[data-sq="${t}"]`).classList.add("hl");
+    board.querySelectorAll(".annot").forEach(a => a.remove());
+    if (ann) {
+      const a = document.createElement("div"); a.className = "annot";
+      const p = pos(t); a.style.left = p.c*12.5+"%"; a.style.top = p.r*12.5+"%";
+      a.innerHTML = `<i style="background:${ann==="!!"?"var(--brilliant)":"var(--great)"}">${ann}</i>`;
+      board.appendChild(a); setTimeout(() => a.classList.add("show"), 450);
+    }
+    const white = step % 2 === 0;
+    if (white) tW -= 3 + (step*7)%11; else tB -= 4 + (step*5)%13;
+    clockW.textContent = fmt(tW); clockB.textContent = fmt(tB);
+    clockW.classList.toggle("on", !white); clockB.classList.toggle("on", white);
+    step++; renderList();
+    if (step < game.length) timer = setTimeout(play, 1150);
+  }
+  function restart(){ clearTimeout(timer); step = 0; tW = tB = 600; clockW.textContent = clockB.textContent = "10:00"; setup(); renderList(); timer = setTimeout(play, 700); }
+  restart();
+
+  /* ---------- Checkmate mini board (back-rank mate) ---------- */
+  const mini = document.getElementById("mini");
+  const mate = {"g8":["♚","b"],"f7":["♟","b"],"g7":["♟","b"],"h7":["♟","b"],"e8":["♜","w"],"g1":["♚","w"],"f2":["♟","w"],"g2":["♟","w"],"h2":["♟","w"]};
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const sq = "abcdefgh"[c] + (8 - r), d = document.createElement("div");
+    d.className = ((r + c) % 2 ? "d" : "l") + (sq === "g8" ? " chk" : "");
+    if (mate[sq]) { const s = document.createElement("span"); s.className = "glyph pc-mini"; s.textContent = mate[sq][0] + T;
+      s.style.cssText = mate[sq][1]==="w" ? "color:#fbfaf5;text-shadow:0 0 1px #000,1px 1px 0 #333,-1px -1px 0 #333,1px -1px 0 #333,-1px 1px 0 #333" : "color:#1d1d1d";
+      d.appendChild(s); }
+    mini.appendChild(d);
+  }
+
+  /* ---------- Skills filter ---------- */
+  const skills = [...document.querySelectorAll(".skill")];
+  document.querySelectorAll("#tally button").forEach(b => {
+    const f = b.dataset.f;
+    b.querySelector("em").textContent = f === "all" ? skills.length : skills.filter(s => s.dataset.c === f).length;
+    b.onclick = () => {
+      document.querySelectorAll("#tally button").forEach(x => x.classList.toggle("on", x === b));
+      skills.forEach(s => s.classList.toggle("dim", f !== "all" && s.dataset.c !== f));
+    };
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    if (e.target.querySelector("#spark")) e.target.querySelectorAll("#spark div").forEach(d => d.style.height = d.dataset.h + "%");
+    io.unobserve(e.target);
+  }), {threshold: .12});
+  document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+
+  /* ---------- Eval bar + active nav ---------- */
+  const evalW = document.getElementById("evalWhite"), evalL = document.querySelector("#evalLabel span");
+  const navLinks = [...document.querySelectorAll("nav.pieces a")];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+  function onScroll(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    evalW.style.height = (52 + p * 48) + "%";
+    evalL.textContent = p > .97 ? "1–0" : p > .9 ? "+M1" : "+" + (0.3 + p * 7.5).toFixed(1);
+    let cur = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
+    navLinks.forEach((a, i) => a.classList.toggle("active", i === cur));
+  }
+  addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+  /* ---------- Board-wipe navigation with jumping knight ---------- */
+  const wipe = document.getElementById("wipe"), wp = document.getElementById("wipePiece"), cap = document.getElementById("wipeCap");
+  const cells = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const i = document.createElement("i"); i.className = (r + c) % 2 ? "d" : "l";
+    wipe.appendChild(i); cells.push({i, r, c});
+  }
+  let busy = false;
+  function go(hash, glyph, caption, moveNo){
+    const target = document.querySelector(hash);
+    if (!target) return;
+    if (reduce || busy) { target.scrollIntoView(); history.replaceState(null, "", hash); return; }
+    busy = true;
+    const down = target.getBoundingClientRect().top > 0;
+    cells.forEach(({i, r, c}) => { const k = down ? r + c : 14 - r - c; i.style.transitionDelay = k * 22 + "ms"; });
+    wipe.classList.add("on");
+    // knight leaps in an L-shape
+    wp.textContent = (glyph || "♞") + T;
+    const vw = innerWidth, vh = innerHeight;
+    wp.style.transition = "none";
+    wp.style.left = vw * .12 + "px"; wp.style.top = (down ? vh * .55 : vh * .05) + "px"; wp.style.opacity = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      wp.style.transition = "left .38s cubic-bezier(.5,0,.3,1) .15s, top .38s cubic-bezier(.5,0,.3,1) .15s, opacity .2s";
+      wp.style.opacity = 1;
+      wp.style.left = vw * .5 - wp.offsetWidth / 2 + "px";
+      setTimeout(() => { wp.style.top = vh * .3 - wp.offsetHeight / 2 + "px"; }, 280);
+    }));
+    cap.innerHTML = `<span>${moveNo}</span>${caption}`;
+    setTimeout(() => cap.style.opacity = 1, 300);
+    setTimeout(() => {
+      window.scrollTo({top: target.getBoundingClientRect().top + scrollY, behavior: "instant"});
+      history.replaceState(null, "", hash);
+      cells.forEach(({i, r, c}) => { const k = down ? r + c : 14 - r - c; i.style.transitionDelay = k * 18 + "ms"; });
+      wipe.classList.remove("on"); wp.style.opacity = 0; cap.style.opacity = 0;
+      setTimeout(() => busy = false, 450);
+    }, 880);
+  }
+  const navInfo = Object.fromEntries(navLinks.map((a, i) => [a.getAttribute("href"), {g: a.dataset.glyph, c: a.dataset.cap, n: ["1.","2.","3.","4.","5.","6."][i]}]));
+  const solidOf = {"♙":"♟","♘":"♞","♗":"♝","♖":"♜","♕":"♛","♔":"♚"};
+  document.querySelectorAll('nav.pieces a, a[data-nav]').forEach(a => a.addEventListener("click", e => {
+    const h = a.getAttribute("href"); e.preventDefault();
+    const inf = navInfo[h] || {};
+    go(h, solidOf[inf.g] || "♞", inf.c || "", ({"#home":"1. e4","#profile":"2. Nf3","#game":"3. Bc4","#review":"4. O-O","#trophies":"5. Qh5","#contact":"6. Qxf7#"})[h]);
+  }));
+})();
+</script>
+</body>
+</html>
